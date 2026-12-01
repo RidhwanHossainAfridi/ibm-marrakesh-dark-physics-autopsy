@@ -89,4 +89,32 @@ Evaluated via $\Pi_s = \frac{1}{4}(I + X_A X_B + s Y_A Z_B + s Z_A Y_B)$ with $W
 
 - **At `40 µs`:** `⟨X₁⟩ = +0.596`, `⟨X₂⟩ = +0.765` → product `+0.456` vs. measured **`⟨X₁ X₂⟩ = +0.620`** (`conn⟨X₁ X₂⟩ = +0.165`); `⟨Y₁⟩ = -0.105, ⟨Z₂⟩ = -0.044` (`conn⟨Y₁ Z₂⟩ = +0.344`); `⟨Z₁⟩ = +0.029, ⟨Y₂⟩ = +0.036` (`conn⟨Z₁ Y₂⟩ = +0.371`).
 - **At `80 µs`:** `⟨X₁⟩ = +0.271`, `⟨X₂⟩ = +0.465` → product `+0.126` vs. measured **`⟨X₁ X₂⟩ = +0.384`** (**`conn⟨X₁ X₂⟩ = +0.258`**); `conn⟨Y₁ Z₂⟩ = +0.343`; **`conn⟨Z₁ Y₂⟩ = +0.536` (`+28.7σ`)**.
-- **Horodecki CHSH Context:** With $T_{xx} = 0.620$ and $T_{zy} = 0.372$ at `40 µs`, the Horodecki maximum CHSH value is $S_{\max} = 2\sqrt{t_1^2 + t_2^2} \approx 1.45 < 2.0$ (`1.32` at `80 µs`). Thus `Q001–Q002` certifies genuine zero-gate quantum entanglement (`F_Bell = 0.585 ± 0.008 > 0.500`, `+10.0σ`) inside the Werner entangled-but-CHSH-local window; crossing CHSH `|S| > 2.0` with `0 CZ` gates requires locating a stronger (`ξ ≳ 10–15 kHz`) high-$T_2$ coupler.
+- **Horodecki CHSH Context:** With $T_{xx} = 0.620$ and $T_{zy} = 0.372$ at `40 µs`, the Horodecki maximum CHSH value is $S_{\max} = 2\sqrt{t_1^2 + t_2^2} \approx 1.45 < 2.0$ (`1.32` at `80 µs`). Thus `Q001–Q002` certifies genuine zero-gate quantum entanglement (`F_Bell = 0.585 ± 0.008 > 0.500`, `+10.0σ`) inside the Werner entangled-but-CHSH-local window.
+
+---
+
+## 4. Full 176-Coupler Parasitic `ZZ` Census & Zero-Gate CHSH Feasibility Audit
+
+Using [screen_176_couplers_chsh.py](../screen_176_couplers_chsh.py) across `Exp #1 ramsey_10us`, `Exp #1 ramsey_30us`, and `Exp #4 p1_fullchip_ram30` (with exact 4-qubit cancellation $\sin^2(\pi\xi_{uv} t) = \text{conn}\langle X_u X_v\rangle / \langle X_u X_v\rangle$):
+
+### 4.1 Cross-Validation vs. Experiment #4 Ground-Truth Hahn-Echo `ξ`
+
+| Bond | Hahn-Echo GT (`kHz`) | `Exp #4 Ram30` (`kHz`, `z`) | `Exp #1 Ram30` (`kHz`, `z`) | `cal_T2 (u, v)` (`µs`) |
+|---|---:|---:|---:|---:|
+| `Q111–Q112` | `4.06` | `4.12 (+0.9σ)` | `— (+0.3σ)` | `93, 182` |
+| `Q001–Q002` | `3.75` | `4.81 (-3.4σ)` | `5.16 (-4.2σ)` | `161, 363` |
+| `Q011–Q012` | `3.43` | `— (-0.9σ)` | `5.66 (+5.2σ)` | `118, 97` |
+| `Q138–Q151` | `3.38` | `5.29 (-2.7σ)` | `— (+2.8σ)` | `182, 41` |
+| `Q110–Q111` | `3.28` | `4.75 (+1.5σ)` | `— (+0.6σ)` | `157, 93` |
+| `Q131–Q138` | `3.22` | `5.38 (+5.3σ)` | `4.36 (-3.2σ)` | `150, 182` |
+| `Q011–Q018` | `2.35` | `2.14 (-0.3σ)` | `4.50 (-2.0σ)` | `118, 57` |
+| `Q000–Q001` | `0.00` | `— (+0.8σ)` | `3.95 (+1.1σ)` | `35, 161` |
+
+### 4.2 Chip-Wide Summary (`results/marrakesh_176_coupler_census.json`)
+- **Total physical couplers screened:** `176` (`26` clean couplers with `|z| > 2.5` at `30 µs`).
+- **Clean `ξ` distribution (`30 µs` Ramsey):** `median = 5.39 kHz`, `p75 = 5.79 kHz`, `p90 = 6.29 kHz`, `max = 7.73 kHz` (`Q106–Q107`).
+- **Couplers forecast to clear zero-gate CHSH `|S| > 2.000`:**
+  - Conservative single Hahn echo (`0.75× cal_T2`): **`0 / 176`**
+  - Full calibrated single Hahn echo (`cal_T2`): **`1 / 176`** — **`Q002–Q003`** (`S_cal = 2.029 @ 88 µs`, `F = 0.751`; note `Q003` had `+4.5σ` Exp #1 TLS switching)
+  - CPMG-8 dynamical decoupling (`max(cal_T2, min(1.45×cal_T2, 0.70×2·live_T1))`): **`2 / 176`** — **`Q002–Q003`** (`S = 2.075 @ 89 µs`, `F = 0.763`) and **`Q005–Q006`** (`S = 2.027 @ 91 µs`, `F = 0.748`, zero TLS, `RO = 0.42% / 0.29%`, `2·live_T1 = 521 / 721 µs`).
+
