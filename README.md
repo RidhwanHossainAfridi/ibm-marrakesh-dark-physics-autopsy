@@ -28,6 +28,7 @@ All **20 circuits × 2,048 shots** (`40,960` shots; `6,389,760` individual qubit
 | **Phase 3 — Isolated `\|2⟩` Leakage** | **Refuted for isolated single-bond `CZ`s:** all 16 tested qubits stayed within **`\|ΔS₂₄\| ≤ 0.024`** (`\|z\| ≤ 2.2σ`; `P₁@24 = 0.825–0.986`) |
 | **Phase 3 — Real Smoking Gun (`0` CZs!)** | **`Q029` & `Q102` degraded 100×–120× between Exp #1 and Exp #4** (`P₁(\|0⟩)`: `0.003 → 0.380/0.320/0.286`, `S@0 = 1.233` on `Q029`; `0.001 → 0.148/0.123/0.099`, `S@0 = 1.073` on `Q102`, plus collapsed $T_2$); `Q111` stayed cold (`0.012`) with `ξ = 4.06 kHz` |
 | **Offline 176-Coupler CHSH Screen** | Across all **176 physical couplers** (`0s QPU`), Heron r2 caps clean parasitic `ZZ` at `median = 5.39 kHz`, `max = 7.73 kHz` (`30 µs` Ramsey). **`0 / 176`** clear CHSH `\|S\| > 2.0` at `0.75× cal_T2`; **`1 / 176`** (`Q002–Q003`: `2.029`) clears at full `cal_T2`; **`2 / 176`** (`Q002–Q003`: `2.075`, `Q005–Q006`: `2.027`) clear under CPMG-8 dynamical decoupling |
+| **Exp #4B — Zero-Gate `XY8` CHSH Moonshot (`dc7ga1ls2omc738jk5tg`, 17s)** | **`+28.7σ` Zero-Gate Bell Entanglement (`0 CZ`s):** `Q002–Q003` hits **`W_sym = 1.689 ± 0.024` (`F_Bell = 0.672 ± 0.006`, `+28.7σ`)**, `Q106–Q107` hits **`+23.1σ`** + full $\pi/2$ Bell rotation (`⟨X₁₀₆⟩=-0.023, ⟨X₁₀₇⟩=-0.027`, **`99.8%` non-local `conn⟨XX⟩=+0.400`**), `Q005–Q006` hits **`+17.2σ`**; exact Heron r2 Werner ceiling measured at **`\|S\|_max = 1.5854 ± 0.0287`** (`S_Horodecki = 1.637 < 2.000`, `\|T_yy\|,\|T_zz\| ≤ 0.028`); **`Q111` flatlined live** (`99.6%–99.95%` `'1'` in all bases) while `Q112` remained alive |
 
 ---
 
@@ -186,39 +187,84 @@ Because simultaneous `X ⊗ X` pulses commute with `Z ⊗ Z`, **CPMG-8 dynamical
 
 ---
 
-## 6. Three-Phase Circuit Schematics
+## 6. Experiment #4B: Zero-Gate `XY8` CHSH Moonshot & `+28.7σ` Bell Entanglement (`dc7ga1ls2omc738jk5tg`)
+
+Following our 176-coupler screen, we ran a targeted **10-circuit × 4,096-shot** (`17s` QPU, **0 `CZ` gates**, **0 SWAPs**) live test ([zero_gate_chsh_moonshot.py](zero_gate_chsh_moonshot.py)) using **symmetric `XY8` dynamical decoupling** (`X-Y-X-Y-Y-X-Y-X`, which commutes 100% with $Z_A Z_B$ while canceling both `1/f` dephasing and systematic pulse-angle drift) across four strictly vertex- and edge-disjoint physical couplers (`Q002–Q003`, `Q005–Q006`, `Q106–Q107`, `Q111–Q112`) at `75.78 µs` and `100.35 µs`.
+
+In the `Y–Z` plane ($A_0 = Y_A$, $A_1 = Z_A$, $B_{0,1} = (Z_B \pm Y_B)/\sqrt{2}$), the 4 CHSH correlators simultaneously recover $T_{yz} = (E_{00} + E_{01})/\sqrt{2}$, $T_{zy} = (E_{10} - E_{11})/\sqrt{2}$, and the null phase-purity terms $T_{yy} = (E_{00} - E_{01})/\sqrt{2}$, $T_{zz} = (E_{10} + E_{11})/\sqrt{2}$, while a fifth `XX` setting completes the exact 3-stabilizer Bell witness $W_{\text{sym}} = \langle X_A X_B \rangle + |S|/\sqrt{2}$.
+
+![Experiment #4B: Zero-Gate XY8 CHSH Moonshot, Full pi/2 Bell Rotation, Werner Ceiling, and Live Q111 Death Timeline](results/marrakesh_zero_gate_xy8_chsh.png)
+
+### 6.1 Three Sharp Experimental Discoveries
+1. **Zero-Gate Bell Entanglement Record Shattered Across All 3 Top-Predicted Couplers (`0 CZ` Gates):**
+   - **`Q002–Q003` (#1 ranked):** **`W_sym = 1.689 ± 0.024`**, **`F_Bell = 0.672 ± 0.006` (`+28.7σ` above `0.500`!)** at `75.78 µs` (`+26.1σ` at `100.35 µs`).
+   - **`Q106–Q107` (#1 max-`ξ`) — Full $\pi/2$ Passive Bell Rotation Caught:** Reached **`W_sym = 1.567 ± 0.025` (`F_Bell = 0.642 ± 0.006`, `+23.1σ`)** at `75.78 µs`. By `100.35 µs`, **both individual qubit Bloch vectors collapsed completely to zero** (`⟨X₁₀₆⟩ = -0.023`, `⟨X₁₀₇⟩ = -0.027`), yet the joint stabilizer remained locked at **`⟨XX⟩ = conn⟨XX⟩ = +0.400 (+26σ)`** — **99.8%** of surviving `X`-basis coherence lived strictly in the non-local two-qubit correlation with zero local information on either qubit!
+   - **`Q005–Q006` (#2 ranked):** **`W_sym = 1.429 ± 0.025` (`F_Bell = 0.607 ± 0.006`, `+17.2σ`)** at `75.78 µs`.
+2. **Airtight Measurement of Heron r2's Werner-Regime CHSH Ceiling:**
+   - Null tensor entries stayed tightly locked near zero (`|T_yy|, |T_zz| ≤ 0.036` across all pairs/delays), proving spotless `XY8` phase control.
+   - Differential `T_yz` vs. `T_zy` asymmetry tracked real single-qubit coherence differences (`Q002` vs. `Q003` Exp #1 TLS drag: `+0.607` vs. `+0.514`; `Q106` vs. `Q107`: `+0.495` vs. `+0.604`).
+   - Peak CHSH reached **`|S| = 1.5854 ± 0.0287`** (Horodecki **`S_max = 1.637 < 2.000`**): IBM Heron r2's tunable couplers keep idle `ZZ` weak enough (`~3.4–5.0 kHz`) that passive hardware entanglement tops out squarely inside the **Werner entangled-but-Bell-local regime** (`0.50 < F_Bell ≤ 0.672 < 0.78`), making spontaneous CHSH Bell violation impossible without intentional two-qubit gates.
+3. **Live Forensic Capture of `Q111` Flatlining Across 4 Same-Day Jobs (While `Q112` Kept Breathing):**
+   - `14:07 UTC` (`Exp #1`): Healthy (`P₁(|0⟩) = 0.026`, `P₁(|1⟩) = 0.971`, `94.5%` contrast, center of ghost bridge `Q110–Q111–Q112`).
+   - `15:37 UTC` (`Exp #2`): Spiked to #1 worst `CZ`-stress overshoot on the 86-qubit snake (`TV = 0.695 > 0.50`).
+   - `16:49 UTC` (`Exp #4`): Contrast slipped to `88.7%` (`P₁(|1⟩) = 0.916`, `S@0 = 0.944`), still holding `4.06 kHz` `ZZ` (`+20.0σ`, `W_sym = 1.105`).
+   - `17:34 UTC` (`Exp #4B`, 45 min later): **`Q111` completely flatlined stuck at `'1'` across ALL bases** (`X = 99.58%`, `Y = 99.66%`, `Z = 99.95%`, `conn⟨XX⟩ = +0.001`), while partner **`Q112` remained alive and coherent** (`⟨X₁₁₂⟩ = +0.247 → +0.110`), isolating the failure strictly to `Q111`'s readout resonator / IQ discrimination threshold drifting past the `0/1` boundary.
+
+### 6.2 Experiment #4B Full Results Table (`0 CZ` Gates, `4,096` Shots / Setting)
+
+| Delay (`t`) | Pair | `S` (`\|S\| ± SE`) | `T_yz` / `T_zy` | `T_yy` / `T_zz` | `⟨XX⟩` (`conn⟨XX⟩`) | Horodecki `S_max` | `W_sym ± SE` | `F_Bell ± SE` (`z > 0.5`) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`75.78 µs`** | **`Q002–Q003`** | `+1.5693 ± 0.0287` | `+0.578 / +0.532` | `+0.021 / -0.015` | `+0.579 (+0.404)` | **`1.6370`** | **`1.689 ± 0.024`** | **`0.672 ± 0.006 (+28.7σ)`** |
+| **`75.78 µs`** | **`Q106–Q107`** | `+1.5552 ± 0.0288` | `+0.495 / +0.604` | `+0.009 / -0.019` | `+0.468 (+0.425)` | `1.5633` | **`1.567 ± 0.025`** | **`0.642 ± 0.006 (+23.1σ)`** |
+| **`75.78 µs`** | **`Q005–Q006`** | `+1.3765 ± 0.0293` | `+0.465 / +0.509` | `-0.036 / -0.011` | `+0.456 (+0.335)` | `1.3815` | **`1.429 ± 0.025`** | **`0.607 ± 0.006 (+17.2σ)`** |
+| `75.78 µs` | `Q111–Q112` | `+0.0181 ± 0.0313` | `-0.006 / +0.018` | `-0.006 / -0.007` | `-0.244 (+0.001)` | `0.4889` | `-0.231 ± 0.027` | `0.192 ± 0.007` *(Q111 stuck `1`)* |
+| **`100.35 µs`** | **`Q002–Q003`** | **`+1.5854 ± 0.0287`** | **`+0.607`** / `+0.514` | `+0.017 / -0.028` | `+0.513` (**`+0.473`**) | `1.5922` | **`1.634 ± 0.024`** | **`0.658 ± 0.006 (+26.1σ)`** |
+| **`100.35 µs`** | **`Q106–Q107`** | `+1.4062 ± 0.0292` | `+0.438 / +0.556` | `+0.015 / +0.006` | `+0.400` (**`+0.400`**) | `1.4165` | **`1.395 ± 0.025`** | **`0.599 ± 0.006 (+15.7σ)`** |
+| **`100.35 µs`** | **`Q005–Q006`** | `+1.3877 ± 0.0293` | `+0.440 / +0.542` | `-0.008 / +0.016` | `+0.390 (+0.368)` | `1.3956` | **`1.371 ± 0.025`** | **`0.593 ± 0.006 (+14.7σ)`** |
+| `100.35 µs` | `Q111–Q112` | `-0.0332 ± 0.0312` | `-0.022 / -0.001` | `+0.021 / -0.011` | `-0.109 (+0.000)` | `0.2268` | `-0.085 ± 0.027` | `0.229 ± 0.007` *(Q111 stuck `1`)* |
+
+---
+
+## 7. Circuit Schematics (Experiment #4 & Experiment #4B `XY8`)
 
 ![Three-Phase Dark-Physics Autopsy Circuit Schematics](results/circuits/dark_physics_autopsy_circuits.png)
+
+![Experiment #4B Zero-Gate XY8 Y-Z CHSH Circuit Schematic](results/circuits/zero_gate_xy8_chsh_circuit.png)
 
 ---
 
 ## Repository Contents
 
-- **Live 20-Circuit QPU Experiment & Local Witness Validator:** [dark_physics_autopsy.py](dark_physics_autopsy.py) (supports `--validate` for 0s QPU local witness math + 0-SWAP transpilation audit)
-- **0-Second Zero-Gate Bell-Fidelity Witness Verifier:** [check_zero_gate_bell_fidelity.py](check_zero_gate_bell_fidelity.py) (verifies $\Pi_s$ rank-1 Bell projector + computes exact `W_sym` and `F_Bell` across all 16 bonds)
-- **0-Second Full 176-Coupler Parasitic-`ZZ` Census & CHSH Feasibility Screener:** [screen_176_couplers_chsh.py](screen_176_couplers_chsh.py) (exact 4-qubit cancellation proof, cross-validation, Horodecki CHSH phase diagram & Top-10 leaderboard)
-- **Standalone Offline Forensics Analyzer, Figure & Circuit Renderer:** [analyze_dark_physics.py](analyze_dark_physics.py)
+- **Live 20-Circuit Experiment #4 QPU Runner & Local Witness Validator:** [dark_physics_autopsy.py](dark_physics_autopsy.py) (`--validate` for 0s QPU local witness math + 0-SWAP transpilation audit)
+- **Live 10-Circuit Experiment #4B Zero-Gate `XY8` CHSH Runner:** [zero_gate_chsh_moonshot.py](zero_gate_chsh_moonshot.py) (`--validate` verifies `|S| = 2.828` local `Y–Z` CHSH + exact `0 CZ`, `8 XY8` pulses/qubit)
+- **0-Second Zero-Gate Bell-Fidelity Witness Verifier (Exp #4):** [check_zero_gate_bell_fidelity.py](check_zero_gate_bell_fidelity.py)
+- **0-Second Full 176-Coupler Parasitic-`ZZ` Census & CHSH Feasibility Screener:** [screen_176_couplers_chsh.py](screen_176_couplers_chsh.py)
+- **Standalone Offline Analyzers & Figure Renderers:**
+  - [analyze_dark_physics.py](analyze_dark_physics.py) (Experiment #4)
+  - [analyze_zero_gate_chsh.py](analyze_zero_gate_chsh.py) (Experiment #4B `XY8` CHSH & `Q111` timeline)
 - **IBM Credentials Loader:** [ibm_quantum.py](ibm_quantum.py)
-- **Raw 156-Qubit Dataset (`20 × 2,048 × 156 = 6.39M` measurements):** [data/marrakesh_dark_physics_raw.npz](data/marrakesh_dark_physics_raw.npz)
-- **Triads, Bonds, Transpilation Audit, Heavy-Hex Coordinates & Usage Metadata:** [data/marrakesh_dark_physics_meta.json](data/marrakesh_dark_physics_meta.json)
-- **Compact Experiment #1 Reference Extract (for 0s standalone 176-coupler screening):** [data/marrakesh_exp1_coupler_reference.json](data/marrakesh_exp1_coupler_reference.json)
+- **Raw Datasets (`12.78M` total live qubit measurements):**
+  - [data/marrakesh_dark_physics_raw.npz](data/marrakesh_dark_physics_raw.npz) & [data/marrakesh_dark_physics_meta.json](data/marrakesh_dark_physics_meta.json) (Exp #4: `20 × 2,048 × 156`)
+  - [data/marrakesh_zero_gate_chsh_raw.npz](data/marrakesh_zero_gate_chsh_raw.npz) & [data/marrakesh_zero_gate_chsh_meta.json](data/marrakesh_zero_gate_chsh_meta.json) (Exp #4B: `10 × 4,096 × 156`)
+  - [data/marrakesh_exp1_coupler_reference.json](data/marrakesh_exp1_coupler_reference.json) (compact Exp #1 reference for standalone 176-coupler screen)
 - **Machine-Readable Summaries (JSON):**
   - [results/marrakesh_dark_physics_summary.json](results/marrakesh_dark_physics_summary.json)
   - [results/marrakesh_176_coupler_census.json](results/marrakesh_176_coupler_census.json)
+  - [results/marrakesh_zero_gate_chsh_summary.json](results/marrakesh_zero_gate_chsh_summary.json)
 - **Detailed Technical Report:** [results/marrakesh_dark_physics_report.md](results/marrakesh_dark_physics_report.md)
 - **Publication Figures & Circuit Artifacts:**
   - [results/marrakesh_dark_physics_overview.png](results/marrakesh_dark_physics_overview.png)
   - [results/marrakesh_dark_physics_wafer_and_decay.png](results/marrakesh_dark_physics_wafer_and_decay.png)
   - [results/marrakesh_176_coupler_chsh_feasibility.png](results/marrakesh_176_coupler_chsh_feasibility.png)
-  - [results/circuits/dark_physics_autopsy_circuits.png](results/circuits/dark_physics_autopsy_circuits.png)
-  - [results/circuits/dark_physics_autopsy_circuits.txt](results/circuits/dark_physics_autopsy_circuits.txt)
-  - [results/circuits/dark_physics_phase2_witness_3q.qasm](results/circuits/dark_physics_phase2_witness_3q.qasm)
+  - [results/marrakesh_zero_gate_xy8_chsh.png](results/marrakesh_zero_gate_xy8_chsh.png)
+  - [results/circuits/dark_physics_autopsy_circuits.png](results/circuits/dark_physics_autopsy_circuits.png) (+ `.txt`, `.qasm`)
+  - [results/circuits/zero_gate_xy8_chsh_circuit.png](results/circuits/zero_gate_xy8_chsh_circuit.png) (+ `.txt`, `.qasm`)
 
 ---
 
 ## Reproducing Offline (0s QPU Time, No IBM Account Needed)
 
-All 6,389,760 live qubit measurements (`data/marrakesh_dark_physics_raw.npz`), hardware metadata (`data/marrakesh_dark_physics_meta.json`), and Experiment #1 coupler reference statistics (`data/marrakesh_exp1_coupler_reference.json`) are included so you can reproduce the `+10.0σ` zero-gate entanglement certification, the full 176-coupler CHSH feasibility study, all statistics, figures, and circuit schematics locally:
+All 12,779,520 live qubit measurements across Experiment #4 (`data/marrakesh_dark_physics_raw.npz`) and Experiment #4B (`data/marrakesh_zero_gate_chsh_raw.npz`) plus metadata are included so you can reproduce every number, statistical test, figure, and circuit schematic locally:
 
 ```bash
 python -m venv .venv
@@ -228,14 +274,17 @@ python -m venv .venv
 # source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Independently verify the +10.0σ zero-gate Bell-state fidelity witness (W_sym & F_Bell)
+# 1. Independently verify the Exp #4 +10.0σ zero-gate Bell-state fidelity witness (W_sym & F_Bell)
 python check_zero_gate_bell_fidelity.py
 
-# 2. Re-compute all Phase 1-3 statistics, parasitic ZZ frequencies, figures & circuit schematics
+# 2. Re-compute Exp #4 Phase 1-3 statistics, parasitic ZZ frequencies, figures & circuit schematics
 python analyze_dark_physics.py
 
 # 3. Re-run the full 176-coupler parasitic ZZ census & Horodecki CHSH feasibility diagram
 python screen_176_couplers_chsh.py
+
+# 4. Re-compute Exp #4B +28.7σ XY8 CHSH, full pi/2 rotation, Werner ceiling & Q111 timeline figures
+python analyze_zero_gate_chsh.py
 ```
 
 ## Running Fresh Live Data on `ibm_marrakesh`

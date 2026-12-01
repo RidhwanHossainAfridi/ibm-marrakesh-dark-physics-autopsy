@@ -118,3 +118,32 @@ Using [screen_176_couplers_chsh.py](../screen_176_couplers_chsh.py) across `Exp 
   - Full calibrated single Hahn echo (`cal_T2`): **`1 / 176`** — **`Q002–Q003`** (`S_cal = 2.029 @ 88 µs`, `F = 0.751`; note `Q003` had `+4.5σ` Exp #1 TLS switching)
   - CPMG-8 dynamical decoupling (`max(cal_T2, min(1.45×cal_T2, 0.70×2·live_T1))`): **`2 / 176`** — **`Q002–Q003`** (`S = 2.075 @ 89 µs`, `F = 0.763`) and **`Q005–Q006`** (`S = 2.027 @ 91 µs`, `F = 0.748`, zero TLS, `RO = 0.42% / 0.29%`, `2·live_T1 = 521 / 721 µs`).
 
+---
+
+## 5. Experiment #4B Live Execution: Zero-Gate `XY8` CHSH Moonshot (`dc7ga1ls2omc738jk5tg`)
+
+- **Execution Timestamp (UTC):** `2026-12-01T17:34:24Z`
+- **Batch & Billing:** `10 circuits × 4,096 shots` (`6,389,760` qubit measurements), **17s QPU billed** (`85s / 600s` cumulative, `515s` remaining)
+- **Transpilation Audit (`opt = 0`):** **0 SWAPs**, **0 `CZ`s**, exact `72` delays (`9` segments × `8` active qubits) and `64` native `X` pulses (`8 XY8` pulses/qubit) across all 10 circuits; actual hardware delays `75.776 µs` and `100.352 µs`.
+
+### 5.1 Correlation Tensor & Single-Qubit Marginal Audit
+
+| Delay | Pair | `⟨X_A⟩` / `⟨X_B⟩` | `⟨XX⟩` | `conn⟨XX⟩` (`non-local %`) | `T_yz` / `T_zy` | `T_yy` / `T_zz` | `\|S\| ± SE` | `S_Horodecki` | `F_Bell ± SE` (`z`) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `75.78 µs` | `Q002–Q003` | `+0.446 / +0.392` | `+0.579` | `+0.404` (`69.8%`) | `+0.578 / +0.532` | `+0.021 / -0.015` | `1.5693 ± 0.0287` | **`1.6370`** | **`0.672 ± 0.006 (+28.7σ)`** |
+| `75.78 µs` | `Q106–Q107` | `+0.178 / +0.238` | `+0.468` | `+0.425` (`90.8%`) | `+0.495 / +0.604` | `+0.009 / -0.019` | `1.5552 ± 0.0288` | `1.5633` | **`0.642 ± 0.006 (+23.1σ)`** |
+| `75.78 µs` | `Q005–Q006` | `+0.312 / +0.388` | `+0.456` | `+0.335` (`73.5%`) | `+0.465 / +0.509` | `-0.036 / -0.011` | `1.3765 ± 0.0293` | `1.3815` | **`0.607 ± 0.006 (+17.2σ)`** |
+| `100.35 µs` | `Q002–Q003` | `+0.234 / +0.168` | `+0.513` | **`+0.473`** (`92.2%`) | **`+0.607`** / `+0.514` | `+0.017 / -0.028` | **`1.5854 ± 0.0287`** | `1.5922` | **`0.658 ± 0.006 (+26.1σ)`** |
+| `100.35 µs` | `Q106–Q107` | **`-0.023 / -0.027`** | `+0.400` | **`+0.400 (99.8%)`** | `+0.438 / +0.556` | `+0.015 / +0.006` | `1.4062 ± 0.0292` | `1.4165` | **`0.599 ± 0.006 (+15.7σ)`** |
+| `100.35 µs` | `Q005–Q006` | `+0.123 / +0.180` | `+0.390` | `+0.368` (`94.4%`) | `+0.440 / +0.542` | `-0.008 / +0.016` | `1.3877 ± 0.0293` | `1.3956` | **`0.593 ± 0.006 (+14.7σ)`** |
+
+### 5.2 Live Four-Job Failure Forensics on `Q111` (3.5-Hour Span)
+
+| Stage (UTC) | Job ID | `Q111` State | Partner `Q112` State |
+|---|---|---|---|
+| `Exp #1` (`14:07Z`) | `dc7d6dls2omc738jf94g` | Healthy: `P₁(\|0⟩) = 0.026`, `P₁(\|1⟩) = 0.971` (`94.5%` contrast) | Healthy (`P₁(\|0⟩) = 0.007`, `P₁(\|1⟩) = 0.985`) |
+| `Exp #2` (`15:37Z`) | `dc7ej76q4uuc73ad4ltg` | #1 worst `CZ`-stress overshoot on 86q snake (`TV = 0.695 > 0.50`) | Normal |
+| `Exp #4` (`16:49Z`) | `dc7fl62nj2vs73dodmj0` | Contrast slipped to `88.7%` (`P₁(\|1⟩) = 0.916`, `S@0 = 0.944`), still `4.06 kHz` `ZZ` | Coherent (`W_sym = 1.105 / +3.0σ`) |
+| `Exp #4B` (`17:34Z`) | `dc7ga1ls2omc738jk5tg` | **Stuck at `'1'` in all bases:** `X = 99.58%`, `Y = 99.66%`, `Z = 99.95%` (`conn⟨XX⟩ = +0.001`) | **Alive & coherent:** `⟨X₁₁₂⟩ = +0.247 → +0.110`, `P₁(Y/Z) = 49.5%` |
+
+

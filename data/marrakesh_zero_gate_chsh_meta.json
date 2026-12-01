@@ -1,0 +1,160 @@
+{
+  "experiment": "Experiment #4B: Zero-Gate XY8 CHSH Moonshot on ibm_marrakesh",
+  "backend": "ibm_marrakesh",
+  "job_id": "dc7ga1ls2omc738jk5tg",
+  "timestamp_utc": "2026-12-01T17:34:24Z",
+  "shots": 4096,
+  "dt_sec": 4e-09,
+  "alignment_dt": 16,
+  "xy8_sequence": [
+    "X",
+    "Y",
+    "X",
+    "Y",
+    "Y",
+    "X",
+    "Y",
+    "X"
+  ],
+  "actual_delays_us": {
+    "76": 75.776,
+    "100": 100.352
+  },
+  "target_pairs": [
+    {
+      "name": "rank1_Q002_Q003",
+      "a": 2,
+      "b": 3
+    },
+    {
+      "name": "rank2_Q005_Q006",
+      "a": 5,
+      "b": 6
+    },
+    {
+      "name": "rank4_Q106_Q107",
+      "a": 106,
+      "b": 107
+    },
+    {
+      "name": "exp4_Q111_Q112",
+      "a": 111,
+      "b": 112
+    }
+  ],
+  "circuit_names": [
+    "xy8_t76_A0B0",
+    "xy8_t76_A0B1",
+    "xy8_t76_A1B0",
+    "xy8_t76_A1B1",
+    "xy8_t76_XX",
+    "xy8_t100_A0B0",
+    "xy8_t100_A0B1",
+    "xy8_t100_A1B0",
+    "xy8_t100_A1B1",
+    "xy8_t100_XX"
+  ],
+  "transpilation": [
+    {
+      "name": "xy8_t76_A0B0",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 24,
+      "rz": 104
+    },
+    {
+      "name": "xy8_t76_A0B1",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 24,
+      "rz": 104
+    },
+    {
+      "name": "xy8_t76_A1B0",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 16,
+      "rz": 92
+    },
+    {
+      "name": "xy8_t76_A1B1",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 16,
+      "rz": 92
+    },
+    {
+      "name": "xy8_t76_XX",
+      "depth": 32,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 16,
+      "rz": 96
+    },
+    {
+      "name": "xy8_t100_A0B0",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 24,
+      "rz": 104
+    },
+    {
+      "name": "xy8_t100_A0B1",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 24,
+      "rz": 104
+    },
+    {
+      "name": "xy8_t100_A1B0",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 16,
+      "rz": 92
+    },
+    {
+      "name": "xy8_t100_A1B1",
+      "depth": 34,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 16,
+      "rz": 92
+    },
+    {
+      "name": "xy8_t100_XX",
+      "depth": 32,
+      "cz": 0,
+      "delay": 72,
+      "x": 64,
+      "sx": 16,
+      "rz": 96
+    }
+  ],
+  "usage": {
+    "qpu_charge_time_seconds": null,
+    "billed_seconds": null,
+    "quota_consumed_seconds": 85,
+    "quota_limit_seconds": 600,
+    "quota_remaining_seconds": 515
+  },
+  "versions": {
+    "qiskit": "2.6.2",
+    "qiskit_ibm_runtime": "0.52.1"
+  }
+}
